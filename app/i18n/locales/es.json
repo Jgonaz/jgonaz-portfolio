@@ -329,6 +329,21 @@
         ],
         "desktopAlt": "Portada de Balanz.io",
         "mobileAlt": "Dashboard de Balanz.io con gráficos desde el móvil"
+      },
+      "harness": {
+        "description": "Panel local Open Source creado por mí que reúne en una sola ventana las terminales de agente (Claude Code, Codex, Copilot y OpenCode) de todos tus proyectos: el estado de cada sesión, un mapa en directo de lo que hace el agente y el backlog, los cambios y el historial de cada proyecto.",
+        "tags": [
+          "React 19",
+          "TypeScript",
+          "Vite",
+          "Node.js",
+          "xterm.js",
+          "tmux",
+          "Tauri",
+          "Astro"
+        ],
+        "desktopAlt": "Panel de Jdev-ai con las sesiones de agente, el terminal y el mapa de actividad",
+        "mobileAlt": "Mapa de actividad de una sesión de agente en el panel de Jdev-ai"
       }
     }
   },

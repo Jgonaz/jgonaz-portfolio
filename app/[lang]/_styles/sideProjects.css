@@ -103,6 +103,46 @@
     background: #ececef;
     border-bottom: 1px solid #d9d9de;
   }
+  /* Tema oscuro de la ventana */
+  .sp-browser--dark {
+    background: #1c1c1f;
+    .sp-browser-bar {
+      background: #2a2a2e;
+      border-bottom-color: #18181b;
+    }
+    .sp-address {
+      background: #1c1c1f;
+      color: #a1a1aa;
+    }
+  }
+  /* Ventana de Windows: esquinas más rectas, dirección a la izquierda y controles a la derecha */
+  .sp-browser--windows {
+    border-radius: 8px;
+    .sp-browser-bar {
+      padding-right: 0;
+    }
+    .sp-address {
+      border-radius: 999px;
+    }
+    &.sp-browser--dark .sp-browser-bar {
+      background: #202020;
+      border-bottom-color: #2d2d2d;
+    }
+    &.sp-browser--dark .sp-address {
+      background: #2d2d2d;
+      color: #c8c8c8;
+    }
+  }
+  .sp-win-controls {
+    display: flex;
+    align-self: stretch;
+    color: #d4d4d8;
+    svg {
+      box-sizing: content-box;
+      padding: 0 14px;
+      align-self: center;
+    }
+  }
   .sp-dot {
     width: 11px;
     height: 11px;

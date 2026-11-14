@@ -329,6 +329,21 @@
         ],
         "desktopAlt": "Balanz.io landing page",
         "mobileAlt": "Balanz.io dashboard with charts on a phone"
+      },
+      "harness": {
+        "description": "Open Source local panel built by me that brings together in a single window the agent terminals (Claude Code, Codex, Copilot and OpenCode) of all your projects: the status of each session, a live map of what the agent is doing, and each project's backlog, changes and history.",
+        "tags": [
+          "React 19",
+          "TypeScript",
+          "Vite",
+          "Node.js",
+          "xterm.js",
+          "tmux",
+          "Tauri",
+          "Astro"
+        ],
+        "desktopAlt": "Jdev-ai panel with the agent sessions, the terminal and the activity map",
+        "mobileAlt": "Activity map of an agent session in the Jdev-ai panel"
       }
     }
   },

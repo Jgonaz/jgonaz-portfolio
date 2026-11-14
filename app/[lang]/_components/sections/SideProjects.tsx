@@ -14,17 +14,25 @@ import fitnessiaMobile from '@/public/images/side-projects/fitnessia-mobile.webp
 import balanzioLogo from '@/public/images/side-projects/balanzio-logo.png'
 import balanzioLanding from '@/public/images/side-projects/balanzio-landing.jpg'
 import balanzioMobile from '@/public/images/side-projects/balanzio-mobile.jpg'
+import harnessLogo from '@/public/images/side-projects/harness-logo.svg'
+import harnessPanel from '@/public/images/side-projects/harness-panel.jpg'
+import harnessPanelMobile from '@/public/images/side-projects/harness-panel-mobile.jpg'
 
 interface SideProject {
-  id: 'fitnessia' | 'balanzio'
+  id: 'fitnessia' | 'balanzio' | 'harness'
   name: string
   url: string
+  // Dirección que se ve en la ventana si la captura no es de `url` (el panel de Jdev-ai corre en local).
+  address?: string
   logo: StaticImageData
   desktopShot: StaticImageData
   mobileShot: StaticImageData
   screenBackground: string
-  // El logo de Balanz.io es transparente y necesita fondo claro; el de Fitnessia ya trae su placa.
+  // El logo de Balanz.io es transparente y necesita fondo claro; los de Fitnessia y Jdev-ai ya traen su placa.
   logoBackground?: string
+  // Aspecto de la ventana de escritorio: macOS (semáforo a la izquierda) o Windows (controles a la derecha).
+  windowStyle: 'mac' | 'windows'
+  windowTheme: 'light' | 'dark'
 }
 
 interface SideProjectTexts {
@@ -36,13 +44,27 @@ interface SideProjectTexts {
 
 const PROJECTS: SideProject[] = [
   {
+    id: 'harness',
+    name: 'Jdev-ai',
+    url: 'https://harness.jgonaz.dev',
+    address: 'localhost:4317',
+    logo: harnessLogo,
+    desktopShot: harnessPanel,
+    mobileShot: harnessPanelMobile,
+    screenBackground: '#0f1113',
+    windowStyle: 'windows',
+    windowTheme: 'dark'
+  },
+  {
     id: 'fitnessia',
     name: 'Fitnessia',
     url: 'https://fitnessia.jgonaz.dev',
     logo: fitnessiaLogo,
     desktopShot: fitnessiaLanding,
     mobileShot: fitnessiaMobile,
-    screenBackground: '#f5f4f1'
+    screenBackground: '#f5f4f1',
+    windowStyle: 'mac',
+    windowTheme: 'light'
   },
   {
     id: 'balanzio',
@@ -51,8 +73,10 @@ const PROJECTS: SideProject[] = [
     logo: balanzioLogo,
     desktopShot: balanzioLanding,
     mobileShot: balanzioMobile,
-    screenBackground: '#eef6f8',
-    logoBackground: 'bg-jade-50'
+    screenBackground: '#070c1d',
+    logoBackground: 'bg-jade-50',
+    windowStyle: 'mac',
+    windowTheme: 'dark'
   }
 ]
 
@@ -145,14 +169,16 @@ export default function SideProjects () {
                   <div className='sp-enter'>
                     <div className={`sp-float ${side}`}>
                       <div className='sp-tilt'>
-                        <div className='sp-browser'>
+                        <div className={`sp-browser sp-browser--${project.windowTheme} sp-browser--${project.windowStyle}`}>
                           <div className='sp-browser-bar'>
-                            <div className='flex gap-[7px]' aria-hidden='true'>
-                              <span className='sp-dot bg-[#ff5f57]'></span>
-                              <span className='sp-dot bg-[#febc2e]'></span>
-                              <span className='sp-dot bg-[#28c840]'></span>
-                            </div>
-                            <div className='flex grow justify-center'>
+                            {project.windowStyle === 'mac' && (
+                              <div className='flex gap-[7px]' aria-hidden='true'>
+                                <span className='sp-dot bg-[#ff5f57]'></span>
+                                <span className='sp-dot bg-[#febc2e]'></span>
+                                <span className='sp-dot bg-[#28c840]'></span>
+                              </div>
+                            )}
+                            <div className={`flex grow ${project.windowStyle === 'mac' ? 'justify-center' : 'justify-start'}`}>
                               <span className='sp-address'>
                                 <svg
                                   width='10'
@@ -168,10 +194,18 @@ export default function SideProjects () {
                                   <rect x='5' y='11' width='14' height='10' rx='2' />
                                   <path d='M8 11V7a4 4 0 0 1 8 0v4' />
                                 </svg>
-                                {new URL(project.url).host}
+                                {project.address ?? new URL(project.url).host}
                               </span>
                             </div>
-                            <div className='w-[47px]'></div>
+                            {project.windowStyle === 'mac'
+                              ? <div className='w-[47px]'></div>
+                              : (
+                                <div className='sp-win-controls' aria-hidden='true'>
+                                  <svg width='10' height='10' viewBox='0 0 10 10'><path d='M0 5.5h10' stroke='currentColor' /></svg>
+                                  <svg width='10' height='10' viewBox='0 0 10 10'><rect x='.5' y='.5' width='9' height='9' fill='none' stroke='currentColor' /></svg>
+                                  <svg width='10' height='10' viewBox='0 0 10 10'><path d='M.5.5l9 9M9.5.5l-9 9' stroke='currentColor' /></svg>
+                                </div>
+                                )}
                           </div>
                           <div
                             className='sp-viewport'
